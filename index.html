@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">  
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Coffee Website | Aijay Bombay</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        
+    </head>
+
+    <body>
+
+<!-- INTRO / LANDING PAGE -->
+<section id="intro" class="intro-page">
+
+    <div class="intro-content">
+
+        <!-- HERO IMAGE -->
+        <img src="images/pic-web/herosec.jpg" class="intro-img">
+
+        <!-- TITLE -->
+        <h1>Aijay's Coffee ☕</h1>
+
+        <!-- QUOTE -->
+        <p class="quote">
+            "Life happens, coffee helps."
+        </p>
+
+        <!-- EXTRA QUOTE / SUB TEXT -->
+        <p class="sub-text">
+            Start your day with warmth, comfort, and coffee.
+        </p>
+
+        <!-- BUTTONS -->
+        <div class="intro-buttons">
+            <button onclick="showSignup()">Sign Up</button>
+            <button onclick="showLogin()">Log In</button>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="signup" class="login-page" style="display:none;">
+    <div class="login-box">
+
+        <h2>Create Account</h2>
+
+        <input type="text" id="su-name" placeholder="Name">
+        <input type="email" id="su-email" placeholder="Email">
+
+        <div class="password-box">
+    <input type="password" id="su-password" placeholder="Password">
+    <i class="fa-solid fa-eye" onclick="togglePassword('su-password', this)"></i>
+</div>
+        <div class="password-box">
+            <input type="password" id="su-confirm" placeholder="Confirm Password">
+            <i class="fa-solid fa-eye" onclick="togglePassword('su-confirm', this)"></i>
+        </div>
+        <input type="file" id="su-profile" accept="image/*">
+
+        <button onclick="signup()">Create Account</button>
+
+        <p id="su-error"></p>
+
+        <p onclick="showLogin()" style="cursor:pointer;color:blue;">
+            Already have account? Login
+        </p>
+
+    </div>
+</section>
+
+
+<!-- LOGIN -->
+<section id="login" class="login-page" style="display:none;">
+    <div class="login-box">
+
+        <h2>Login</h2>
+
+        <input type="email" id="login-email" placeholder="Email">
+        <input type="password" id="login-password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="login-error"></p>
+
+        <p onclick="showSignup()" style="cursor:pointer;color:blue;">
+            No account? Sign up
+        </p>
+
+    </div>
+</section>
+
+
+        <!-- Header / Navbar -->
+        <header>
+            
+            <nav class="navbar section-content">
+                
+                <a href="#" class="nav-logo">
+                    <h2 class="logo-text">Aijay's Coffee☕</h2>
+                </a>
+                
+                <div class="user-area">
+    <span id="welcomeUser" class="welcome-text"></span>
+</div>
+
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    ☰
+                </div>
+
+                <ul class="nav-menu" id="navMenu">
+
+                    <li>
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#menu" class="nav-link">Menu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#feedback" class="nav-link">Feedback</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+
+        <main>
+            <!--Hero section-->
+            <section id="home" class="hero-section">
+                <div class="section-content">
+                    <div class="hero-details">
+                        <div id="welcomeHero" class="hero-welcome"></div>  
+                        <h2 class="title">Welcome to Aijay's Coffee</h2>
+                        <h3 class="subtitle">A sanctuary in a cup!</h3>
+                        <p class="description">Every cup we serve carries a little comfort, a little joy, and a little piece of home.</p>
+                        <div class="buttons">
+                            <a href="#menu" class="button order-now">Order Now</a>
+                            <a href="#contact" class="button contact-us">Contact Us</a>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrapper">
+                          <img src="images/pic-web/herosec.jpg" alt="Hero" class="hero-image">
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+
+        <!-- About Section -->
+
+        <div class="section-divider"></div>
+
+<section id="about" class="about-section">
+    <div class="section-content">
+        <div class="about-image-wrapper">
+            <img src="images/pic-web/about.jpg" alt="About Image" class="about-image">
+        </div>
+
+        <div class="about-details">
+            <h2 class="section-title">About Us</h2>
+            <p class="text">
+                Welcome to Aijay's Coffee! We are passionate about serving high-quality coffee 
+                made with love and dedication. Our goal is to bring comfort and happiness 
+                in every cup we serve.
+            </p>
+            <p class="text">
+                Whether you're here to relax, work, or catch up with friends, 
+                Aijay's Coffee is your perfect place.
+            </p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Menu Section -->
+
+<div class="section-divider"></div>
+
+<section id="menu" class="menu-section">
+    <div class="section-content">
+
+        <div class="menu-top">
+
+    <h2 class="section-title">
+        Our Menu
+    </h2>
+
+    <div class="menu-actions">
+
+        <!-- SEARCH -->
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search coffee..."
+            onkeyup="searchMenu()"
+        >
+
+        <!-- CART ICON -->
+        <button
+            class="cart-icon"
+            onclick="goToCart()">
+
+            <i class="fas fa-shopping-cart"></i>
+
+        </button>
+
+    </div>
+
+</div>
+
+        <!-- COFFEE -->
+        <h3 class="menu-category">Coffee</h3>
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <img src="images/pic-web/americano-menu.jpg">
+
+                <h3>Americano</h3>
+                <p class="price">₱100</p>
+                <p>Strong espresso blended with hot water, perfect for classic coffee lovers.
+                </p>
+
+                <button class="add-to-cart" onclick="addToCart('Americano', 100)">
+                    Add to Cart
+                </button>
+
+                <button class="order-btn" onclick="orderNow('Americano', 100)">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/pic-web/cappuccinoo.jpg">
+
+                <h3>Cappuccino</h3>
+                <p class="price">₱100</p>
+                <p>Creamy milk foam with rich espresso, smooth and comforting every sip.
+                    
+                </p>
+
+                <button class="add-to-cart" onclick="addToCart('Cappuccino', 100)">
+                    Add to Cart
+                </button>
+
+                <button class="order-btn" onclick="orderNow('Cappuccino', 100)">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/pic-web/matcha-menu.jpg">
+
+                <h3>Matcha Latte</h3>
+                <p class="price">₱110</p>
+                <p>Refreshing Japanese matcha mixed with sweet creamy milk for a balanced taste.</p>
+
+                <button class="add-to-cart" onclick="addToCart('Matcha Latte', 110)">
+                    Add to Cart
+                </button>
+
+                <button class="order-btn" onclick="orderNow('Matcha Latte', 110)">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/pic-web/Mocha.jpg">
+
+                <h3>Mocha</h3>
+                <p class="price">₱100</p>
+                <p>
+                    Chocolate and espresso combined into a sweet and energizing coffee drink.
+                </p>
+
+                <button class="add-to-cart" onclick="addToCart('Mocha', 100)">
+                    Add to Cart
+                </button>
+
+                <button class="order-btn" onclick="orderNow('Mocha', 100)">
+                    Order Now
+                </button>
+            </div>
+
+        </div>
+
+        <!--Frappe section-->
+
+        <h3 class="menu-category">Frappe</h3>
+<div class="menu-grid">
+
+    <div class="menu-card">
+        <img src="images/pic-web/frappe-choco-cookie.jpg">
+
+        <h3>Choco Cookie</h3>
+        <p class="price">₱120</p>
+        <p>Sweet cookie blended ice.</p>
+
+        <button class="add-to-cart" onclick="addToCart('Choco cookie', 120)">
+            Add to Cart
+        </button>
+
+        <button class="order-btn" onclick="orderNow('Choco cookie', 120)">
+            Order Now
+        </button>
+    </div>
+
+    <div class="menu-card">
+        <img src="images/pic-web/frappe-chocolate-chip.jpg">
+
+        <h3>Chocolate Chip</h3>
+        <p class="price">₱120</p>
+        <p>Chocolate coffee blend.</p>
+
+        <button class="add-to-cart" onclick="addToCart('Chocolate Chip', 120)">
+            Add to Cart
+        </button>
+
+        <button class="order-btn" onclick="orderNow('Chocolate Chip', 120)">
+            Order Now
+        </button>
+    </div>
+
+    <div class="menu-card">
+        <img src="images/pic-web/frappe-chocolate.jpeg">
+
+        <h3>Double Dutch</h3>
+        <p class="price">₱120</p>
+        <p>Classic creamy dutch.</p>
+
+        <button class="add-to-cart" onclick="addToCart('Double Dutch', 120)">
+            Add to Cart
+        </button>
+
+        <button class="order-btn" onclick="orderNow('Double Dutch', 120)">
+            Order Now
+        </button>
+    </div>
+
+    <div class="menu-card">
+        <img src="images/pic-web/frappe-matcha-espresso.jpg">
+
+        <h3>Matcha Espresso</h3>
+        <p class="price">₱130</p>
+        <p>Refreshing green frappe.</p>
+
+        <button class="add-to-cart" onclick="addToCart('Matcha Espresso', 130)">
+            Add to Cart
+        </button>
+
+        <button class="order-btn" onclick="orderNow('Matcha Espresso', 130)">
+            Order Now
+        </button>
+    </div>
+
+</div>
+
+<!--Non coffee-->
+
+
+
+<h3 class="menu-category">Non-Coffee</h3>
+<div class="menu-grid">
+
+    <div class="menu-card">
+        <img src="images/pic-web/noncoffee-chocomilk.jpg">
+
+        <h3>Milk Chocolate</h3>
+        <p class="price">₱89</p>
+        <p>Rich chocolate drink.</p>
+
+        <button class="add-to-cart" onclick="addToCart('Milk Chocolate', 89)">
+            Add to Cart
+        </button>
+
+        <button class="order-btn" onclick="orderNow('Milk Chocolate', 89)">
+            Order Now
+        </button>
+    </div>
+
+    <div class="menu-card">
+        <img src="images/pic-web/noncoffee-greenlatte.jpg">
+
+        <h3>Green Latte</h3>
+        <p class="price">₱95</p>
+        <p>Sweet mocha milk.</p>
+
+        <button class="add-to-cart" onclick="addToCart('Green Latte', 95)">
+            Add to Cart
+        </button>
+
+        <button class="order-btn" onclick="orderNow('Green Latte', 95)">
+            Order Now
+        </button>
+    </div>
+
+    <div class="menu-card">
+        <img src="images/pic-web/noncoffee-strawberry.jpg">
+
+        <h3>Strawberry Milk</h3>
+        <p class="price">₱95</p>
+        <p>Refreshing fruity milk.</p>
+
+        <button class="add-to-cart" onclick="addToCart('Strawberry Milk', 95)">
+            Add to Cart
+        </button>
+
+        <button class="order-btn" onclick="orderNow('Strawberry Milk', 95)">
+            Order Now
+        </button>
+    </div>
+
+    <div class="menu-card">
+        <img src="images/pic-web/noncoffee-whitemocha.jpg">
+
+        <h3>White Mocha</h3>
+        <p class="price">₱89</p>
+        <p>Classic mocha flavor.</p>
+
+        <button class="add-to-cart" onclick="addToCart('White Mocha', 89)">
+            Add to Cart
+        </button>
+
+        <button class="order-btn" onclick="orderNow('White Mocha', 89)">
+            Order Now
+        </button>
+    </div>
+
+</div>
+
+        <!-- APPETIZERS -->
+        <h3 class="menu-category">Appetizers</h3>
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <img src="images/pic-web/menu-nachos.jpeg">
+
+                <h3>Nachos</h3>
+                <p class="price">₱110</p>
+                <p>Crunchy and delicious nachos.</p>
+
+                <button class="add-to-cart" onclick="addToCart('Nachos', 110)">
+                    Add to Cart
+                </button>
+
+                <button class="order-btn" onclick="orderNow('Nachos', 110)">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/pic-web/fries-menu.jpg">
+
+                <h3>Fries</h3>
+                <p class="price">₱110</p>
+                <p>Crispy and golden perfection.</p>
+
+                <button class="add-to-cart" onclick="addToCart('Fries', 110)">
+                    Add to Cart
+                </button>
+
+                <button class="order-btn" onclick="orderNow('Fries', 110)">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/pic-web/Croissants.jpg">
+
+                <h3>Croissant</h3>
+                <p class="price">₱99</p>
+                <p>Buttery flaky pastry.</p>
+
+                <button class="add-to-cart" onclick="addToCart('Croissant', 99)">
+                    Add to Cart
+                </button>
+
+                <button class="order-btn" onclick="orderNow('Croissant', 99)">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/pic-web/pizza-menu.jpg">
+
+                <h3>Pizza</h3>
+                <p class="price">₱110</p>
+                <p>Cheesy and delicious slice.</p>
+
+                <button class="add-to-cart" onclick="addToCart('Pizza', 110)">
+                    Add to Cart
+                </button>
+
+                <button class="order-btn" onclick="orderNow('Pizza', 110)">
+                    Order Now
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CART SECTION -->
+
+<div class="section-divider"></div>
+
+<section id="cart" class="cart-section">
+
+    <div class="section-content">
+
+        <h2 class="section-title">
+            Your Cart 🛒
+        </h2>
+
+        <div id="cart-items"></div>
+
+        <h3 id="total">
+            Total: ₱0
+        </h3>
+
+        <button
+            onclick="openOrder()"
+            class="checkout-btn">
+
+            Order Now ☕
+
+        </button>
+
+    </div>
+
+    <div id="orderModal" class="modal">
+    <div class="modal-box">
+
+        <h2>Checkout ☕</h2>
+
+        <p id="orderSummary"></p>
+
+        <input type="text" id="address" placeholder="Enter address">
+
+        <button onclick="placeOrder()">Checkout</button>
+        <button onclick="closeOrder()">Close</button>
+
+    </div>
+</div>
+
+</section>
+
+
+<!-- Feedback Section -->
+
+<div class="section-divider"></div>
+
+<section id="feedback" class="feedback-section">
+
+    <div class="section-content">
+
+        <h2 class="section-title">Customer Feedback</h2>
+
+        <div class="feedback-wrapper">
+
+            <button class="arrow left" onclick="moveFeedback(-1)">
+                &#10094;
+            </button>
+
+            <div class="feedback-container" id="feedbackContainer">
+
+                <!-- User 1 -->
+                <div class="feedback-card">
+                    <img src="images/pic-web/userone.jpg" alt="User 1">
+                    <h3>Liam Anderson</h3>
+
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+
+                    <p>"This coffee shop has a cozy atmosphere perfect for studying, relaxing, and spending time with friends every visit is nice"</p>
+                </div>
+
+                <!-- User 2 -->
+                <div class="feedback-card">
+                    <img src="images/pic-web/usertwo.jpg" alt="User 2">
+                    <h3>Olivia Bennett</h3>
+
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <p>"“Great coffee, friendly staff, and fast service make this place one of the best chill spots in town highly recommended always”"</p>
+                </div>
+
+                <!-- User 3 -->
+                <div class="feedback-card">
+                    <img src="images/pic-web/userthree.jpg" alt="User 3">
+                    <h3>Emma Thompson</h3>
+
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+
+                    </div>
+                    <p>"I love the relaxing vibe here, perfect coffee taste, and very comfortable place to stay and unwind every time is great"</p>
+                </div>
+
+                <!-- User 4 -->
+                <div class="feedback-card">
+                    <img src="images/pic-web/userfour.jpg" alt="User 4">
+                    <h3>Sophia Mitchell</h3>
+
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+
+                    <p>"Affordable drinks, delicious pastries, and quality coffee that makes every visit worth it highly recommended for all, the best!"</p>
+                </div>
+
+                <!-- User 5 -->
+                <div class="feedback-card">
+                    <img src="images/pic-web/userfive.jpg" alt="User 5">
+                    <h3>Jane Marie</h3>
+
+                    <div class="stars">
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                    </div>
+
+                    <p>"Perfect hangout spot with friends, peaceful ambiance, and good background music for relaxing moments always enjoyable time. Love the vibe!"</p>
+                </div>
+
+                <div class="feedback-card">
+                    <img src="images/pic-web/usersix.jpg" alt="User 6">
+                    <h3>Andrea Berniss</h3>
+
+                    <div class="stars">
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="far fa-star"></i> 
+                    </div>
+
+                    <p>"Clean, aesthetic coffee shop with relaxing vibe, great service, and a perfect place to unwind daily highly recommended always"</p>
+                </div>
+
+                <div class="feedback-card">
+                    <img src="images/pic-web/userseven.jpg" alt="User 6">
+                    <h3>Rhea Carter</h3>
+
+                    <div class="stars">
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                        <i class="fas fa-star"></i> 
+                    </div>
+
+                    <p>"The coffee here is refreshing and strong, perfect for hot days and quick energy boost anytime really good quality"</p>
+                </div>
+
+            </div>
+
+            <button class="arrow right" onclick="moveFeedback(1)">
+                &#10095;
+            </button>
+
+        </div>
+
+            <!-- USER FEEDBACK FORM -->
+
+ <div class="user-feedback-box">
+
+    <div class="user-profile">
+
+        <img
+            src="images/pic-web/luh.png"
+            class="profile-img">
+
+        <h3 id="profileName">
+            Your Feedback
+        </h3>
+
+    </div>
+
+    <input
+        type="text"
+        id="fb-name"
+        placeholder="Your name">
+
+    <textarea
+        id="fb-comment"
+        placeholder="Write your feedback..."></textarea>
+
+    <!-- STARS -->
+    <div id="feedbackStars" class="feedback-stars">
+
+        <span onclick="setRating(1)">☆</span>
+        <span onclick="setRating(2)">☆</span>
+        <span onclick="setRating(3)">☆</span>
+        <span onclick="setRating(4)">☆</span>
+        <span onclick="setRating(5)">☆</span>
+
+    </div>
+
+    <button onclick="addFeedback()">
+        Submit Feedback
+    </button>
+
+</div>
+
+
+
+</section>
+
+
+<!-- Contact Section -->
+
+<div class="section-divider"></div>
+
+<section id="contact" class="contact-section">
+
+    <div class="section-content">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <!-- ✅ ADD THIS WRAPPER -->
+        <div class="contact-wrapper">
+
+            <!-- LEFT SIDE (CONTACT INFO) -->
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p>Lumban, Laguna Philippines</p>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>aijayscoffee@gmail.com</p>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Contact Number</h3>
+                    <p>+63 912 345 6789</p>
+                    <p>(02) 8418 - 2341</p>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Opening Hours</h3>
+                    <p>Mon: 8:00 AM - 10:00 PM</p>
+                    <p>Sat: 9:00 AM - 9:00 PM</p>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE (MESSAGE BOX) -->
+            <div class="message-box">
+                <h3><i class="fas fa-comment"></i> Send Message</h3>
+
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Your Email">
+                <textarea placeholder="Your Message"></textarea>
+
+                <button>Send Message</button>
+            </div>
+
+        </div>
+
+        <div class="logout-container">
+    <button onclick="logout()" class="logout-btn">
+        Logout
+    </button>
+</div>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>
